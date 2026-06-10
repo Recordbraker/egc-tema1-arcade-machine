@@ -2,43 +2,69 @@
 
 Tema 1 la Elemente de Grafica pe Calculator, realizata in C++ si OpenGL pe framework-ul de laborator EGC.
 
-Enunt: https://ocw.cs.pub.ro/courses/egc/teme/2025/01
+Proiectul este un joc 2D de tip Breakout construit peste un editor de nava. Inainte de gameplay, jucatorul isi proiecteaza propria paleta/nava pe o grila, iar jocul porneste doar daca nava respecta regulile de constructie. Dupa start, nava devine paleta cu care trebuie lovita bila si distruse caramizile.
 
 ## Demo
 
-Video gameplay: [assets/demo/demo-tema1.mp4](assets/demo/demo-tema1.mp4)
+<video src="https://github.com/Recordbraker/egc-tema1-arcade-machine/raw/main/assets/demo/demo-tema1.mp4" controls width="100%" preload="metadata">
+  Demo Tema 1
+</video>
 
-Winner screen:
+## Winner Screen
 
 <img src="assets/screenshots/winner-screen-tema1.jpeg" alt="Winner screen Tema 1" width="520">
 
-## Descriere
+## Ce face proiectul
 
-Proiectul implementeaza un joc de tip Breakout pornind de la editorul de nava cerut in tema. Jucatorul isi construieste paleta/nava pe o grila 2D, iar configuratia valida este folosita apoi in scena de joc.
+Jocul are doua faze clare:
 
-## Functionalitati
+1. **Editorul de nava** - alegi cum arata paleta/nava folosind blocuri plasate pe o grila.
+2. **Gameplay-ul Breakout** - nava construita devine paleta, iar scopul este sa distrugi caramizile fara sa pierzi toate vietile.
 
-- editor 2D pentru constructia navei pe grila
-- drag and drop pentru plasarea blocurilor
-- click dreapta pentru stergerea blocurilor
-- validare de conectivitate si limita de blocuri
-- buton de start verde/rosu in functie de validarea navei
-- gameplay Breakout cu paleta construita de jucator
-- bila, coliziuni cu peretii, paleta si caramizile
-- scor, vieti si stare de game over / win
-- caramizi colorate, inclusiv efect de micsorare la distrugere
-- fundal cu stele animate
+In editor, nava trebuie sa fie valida inainte sa poti apasa start. Am implementat verificari pentru conectivitatea blocurilor si pentru limita de resurse, astfel incat sa nu poata porni o configuratie rupta sau imposibila. Butonul de start este verde cand nava este valida si rosu cand nu este.
+
+In joc, bila ricoseaza din pereti, din paleta si din caramizi. Lovitura in paleta schimba unghiul bilei in functie de zona de impact, ceea ce da control mai bun asupra directiei. Caramizile sunt colorate diferit, scorul creste pe masura ce sunt distruse, iar jocul se termina cu win sau game over.
+
+## Functionalitati implementate
+
+- editor 2D pentru construirea navei pe grila
+- plasare si stergere de blocuri cu mouse-ul
+- verificare de conectivitate pentru nava
+- limita de blocuri / resurse in editor
+- buton de start dependent de validarea navei
+- camera ortografica si randare 2D
+- paleta generata din nava construita in editor
+- bila cu miscare continua si coliziuni
+- coliziuni cu pereti, paleta si caramizi
+- modificarea unghiului bilei in functie de punctul lovit pe paleta
+- scor, vieti, win screen si game over
+- resetare rapida a jocului
+- caramizi speciale si animatie de distrugere
+- fundal animat cu stele
+- layout scalat in functie de rezolutie
 
 ## Controale
 
-- Mouse stanga: drag and drop in editor
-- Mouse dreapta: sterge bloc din grila editorului
-- Sageata stanga / dreapta: misca paleta
+- Mouse stanga: selecteaza si trage blocuri in editor
+- Mouse dreapta: sterge blocuri din grila editorului
+- Sageata stanga / dreapta: misca paleta in joc
 - Space: lanseaza bila
-- R: reset joc
+- R: reseteaza jocul
 - P: elimina caramizile speciale
 
-## Structura
+## Detalii de implementare
+
+Codul este separat in module:
+
+- `Tema1.cpp/.h` coordoneaza scena si trecerea dintre editor si joc
+- `editor.cpp/.h` contine logica de constructie, validare si input pentru editor
+- `game.cpp/.h` contine gameplay-ul Breakout, scorul, vietile si coliziunile
+- `object2D.cpp/.h` creeaza mesh-urile 2D folosite in scena
+- `transform2D.h` contine transformarile 2D folosite la randare
+
+Validarea conectivitatii foloseste o parcurgere BFS pe grila. Coliziunile sunt calculate manual pe pozitii 2D, iar randarea este facuta cu mesh-uri generate procedural si transformari de translatie / scalare.
+
+## Structura repo
 
 ```text
 src/
@@ -51,13 +77,18 @@ src/
       game.cpp/.h
       object2D.cpp/.h
       transform2D.h
+assets/
+  demo/
+    demo-tema1.mp4
+  screenshots/
+    winner-screen-tema1.jpeg
 ```
 
 ## Rulare
 
-Repo-ul contine doar codul propriu, nu framework-ul complet.
+Repo-ul contine doar codul propriu si media pentru prezentare, nu framework-ul complet EGC.
 
-1. Descarca / deschide framework-ul oficial EGC.
+1. Deschide framework-ul EGC complet.
 2. Copiaza continutul folderului `src/` din acest repo peste folderul `src/` din framework.
 3. Build si run din proiectul framework-ului.
 
@@ -67,7 +98,4 @@ Repo-ul contine doar codul propriu, nu framework-ul complet.
 World *world = new m1::Tema1();
 ```
 
-## Media
-
-- `assets/demo/demo-tema1.mp4`
-- `assets/screenshots/winner-screen-tema1.jpeg`
+Enunt oficial: https://ocw.cs.pub.ro/courses/egc/teme/2025/01

@@ -6,9 +6,9 @@ Proiectul este un joc 2D de tip Breakout construit peste un editor de nava. Inai
 
 ## Demo
 
-<video controls width="100%" preload="metadata" poster="assets/screenshots/winner-screen-tema1.jpeg" src="https://raw.githubusercontent.com/Recordbraker/egc-tema1-arcade-machine/main/assets/demo/demo-tema1.mp4">
-  Demo Tema 1
-</video>
+[<img src="https://img.youtube.com/vi/H8jZtIlWso0/hqdefault.jpg" alt="Demo Tema 1" width="100%">](https://youtu.be/H8jZtIlWso0)
+
+Apasa pe imagine pentru demo.
 
 ## Winner Screen
 
